@@ -82,13 +82,69 @@ export default class LoginPageController extends BasicController {
 }))
 ```
 
-**static actions:Object** - объект с действиями. 
+**static actions:Object** - объект с действиями, которые потом можно будет исполнять (`dispatch`) при помощи метода `action()`
+```javascript
 
+//actions.js
+import {createAction} from 'easy-redux';
+const initialState = {
+	name: '',
+	age: null
+};
+export const updateState = createAction('updateState', {
+	storeKey: 'user',
+	initialState,
+	action: (prop, value) => ({prop, value}),
+	handler: (state, {prop, value}) => Object.assign(state, {prop, value});
+});
 
-**onInit(cb:Function)**
+//controller.js
+import {Controller as BasicController} from 'react-redux-mvc';
+import {updateState} from './actions';
 
-**action(action:String:Function, args:Any )** 
+export default class ProfileController extends BasicController {
+    static actions: {
+		updateState
+	};
 
-**componentWillUpdate (currentProps:Object, nextProps:Object)** 
-getGlobalState
-dispatch
+    //controller boody
+}
+
+```
+
+**onInit(cb:Function)** - должен вернуть функцию, которая вызовется, при инициализации для выполнения передаваемой функции `cb`, до того, как компонент отрендерится.
+
+```javascript 
+import {Controller as BasicController} from 'react-redux-mvc';
+
+export default class ProfileController extends BasicController {
+    onInit = (cb) => {
+	    setTimeout(() => {
+		    cb(); // только после этого первый раз отрендерится компонента
+	    }, 1000);
+    };
+
+    //controller boody
+}
+```
+
+**action(action:String:Function, args:Any )**  - исполняет (`dispatch action`) действие находя его в объекте `this.actions` по ключу `action`, или если `typeof action === 'function'` исполняет эту функцию. В этом случае не обязательно чтобы она присутствовала в `this.actions`
+
+```javascript 
+//controller.js
+import {Controller as BasicController} from 'react-redux-mvc';
+import {updateState} from './actions';
+
+export default class ProfileController extends BasicController {
+    update () {
+	    this.action(updateState, {name: 'John', age: 23});
+    }
+}
+
+```
+
+**componentWillUpdate (currentProps:Object, nextProps:Object)**  - вызывается сразу же перед тем, как вызовется аналогичный метод в присоединенной компоненте. Позволяет подготовить контроллер к смене данных в `store` 
+
+**getGlobalState()** - возвращает состояние глобального `store`
+
+**dispatch()** - ссылка на `dispatch` из глобального `store`
