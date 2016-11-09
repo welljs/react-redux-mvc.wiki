@@ -1,0 +1,1 @@
+View is a simple react component with connected controller
