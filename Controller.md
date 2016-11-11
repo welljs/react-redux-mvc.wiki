@@ -148,3 +148,31 @@ export default class ProfileController extends BasicController {
 **getGlobalState()** - возвращает состояние глобального `store`
 
 **dispatch()** - ссылка на `dispatch` из глобального `store`
+
+**getState(prop:String)** - возвращает значение из store[storeKey]
+
+----------
+
+Следующие 4 метода работаю только если к контроллеру привязана модель
+
+```javascript
+import {Controller} from 'react-redux-mvc';
+import MyModel from './my-model';
+
+class MyController extends Controller {
+	constructor () {
+		super(MyModel); //привязка модели
+	}	
+}
+```
+
+**getWaiting()** - возвращает внутренний объект `__waiting` модели, если к контроллеру привязана модель
+
+**isWaiting(actionName)** - возвращает true если асинхронное действие (`async action`) `actionName `находится в режиме ожидания *
+
+**getFailed()** - возвращает внутренний объект `__failed` модели, если к контроллеру привязана модель
+
+**isFailed(actionName)** - возвращает true если асинхронное действие (`async action`) `actionName `выполнено с ошибкой *
+
+
+*Всего у асинхронного действия есть два режима: `waiting`, `failed`, а если не установлен ни тот ни другой, значит действие успешно выполнено.  Более подробно в `easy-redux`;
