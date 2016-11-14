@@ -2,14 +2,12 @@
 
 ``` javascript
 {
-	data:{}, // тут хранятся непосредственно данные
-	waiting: {}, // тут хранятся ключи асинхронных действий состояния ожидания
-	failed: {} // тут хранятся ключи асинхронных действий для состояния ошибок
+	__waiting: {}, // тут хранятся ключи асинхронных действий состояния ожидания
+	__failed: {} // тут хранятся ключи асинхронных действий для состояния ошибок
 }
 ```
-Все данные сохраняются в поле `data`,  а `waiting` и `failed` предназначены для хранения состояний 
-асинхронных действий.
-Как написано выше, асинхронные действия могут быть в трех состояниях: `waiting`, `failed` и формально - `success`. При переходе в каждое из состояний нужно переключить остальные, для этого есть специальные методы. 
+`__waiting` и `__failed` предназначены для хранения состояний 
+асинхронных действий. Асинхронные действия могут быть в трех состояниях: `waiting`, `failed` и формально - `success`. При переходе в каждое из состояний нужно переключить остальные, для этого есть специальные методы. 
 Пример использования асинхронных действий
 
 ```javascript
@@ -82,7 +80,7 @@ const loadUserData = createAction('loadUserData', {
 
 
 API
----------
+===
 
 **getState (prop:String)**
 
@@ -93,13 +91,15 @@ const user = new UserModel(getState());
 const userName = user.getState('name');
 ```
 
-**update (newState:Object)** 
+Также можно получить вложенное свойство
 
-Заменяет текущее состояние модели новым - `newState`. 
-Возвращает контекст модели `this`
+```javascript
+const user = new UserModel(getState());
+const userName = user.getState('name.first');
+```
 
 
-**updateState(updates:Object)**
+**update (updates:Object)** 
 
 Обновляет состояний модели, путем сливания `(merge)` с объектом `updates`
 
@@ -113,11 +113,14 @@ const userData = {
 };
 
 const user = new UserModel(userData);
-let lastName = user.getState('name').last;
+let lastName = user.getState('name.last');
 console.log(lastName); // Doe
-lastName = user.updateState({name:{last: 'Brown'}}).getState('name').last;
+lastName = user.update({name:{last: 'Brown'}}).getState('name.last');
 console.log(lastName); // Brown
 ```
+Возвращает контекст `this`
+
+---
 
 **set(prop:String || Object, value: Any)**
 
@@ -140,9 +143,10 @@ console.log(lastName); // Brown
 		'department', 'IT',
 	});
 ```
-
+---
 
 Методы для работы с асинхронными действиями (`async actions`)
+-------------------------------------------------------------
 
 Все состояния хранятся в объекте парами. Например:
 ```javascript
