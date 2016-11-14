@@ -145,6 +145,17 @@ export default class ProfileController extends BasicController {
 
 **componentWillReceiveProps(currentProps:Object, nextProps:Object)**  - вызывается перед тем, как в присоединенной компоненте вызовется аналогичный метод. Позволяет подготовить контроллер к смене данных в `store` 
 
+```javascript
+import {Controller} from 'react-redux-mvc';
+import MyModel from './my-model';
+
+class MyController extends Controller {
+	componentWillReceiveProps (currentProps, nextProps) {
+		this.model.update(nextProps);
+	}
+}
+```
+
 **getGlobalState()** - возвращает состояние глобального `store`
 
 **dispatch()** - ссылка на `dispatch` из глобального `store`
