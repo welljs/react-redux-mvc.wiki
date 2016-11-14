@@ -120,7 +120,6 @@ console.log(lastName); // Brown
 ```
 Возвращает контекст `this`
 
----
 
 **set(prop:String || Object, value: Any)**
 
@@ -143,7 +142,6 @@ console.log(lastName); // Brown
 		'department', 'IT',
 	});
 ```
----
 
 Методы для работы с асинхронными действиями (`async actions`)
 -------------------------------------------------------------
