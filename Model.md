@@ -129,9 +129,7 @@ const userName = user.getState('name.first');
 ```
 
 
-**update (updates:Object)** 
-
-Обновляет состояний модели, путем сливания `(merge)` с объектом `updates`
+**update (updates:Object)** - Обновляет состояний модели, путем сливания `(merge)` с объектом `updates`
 
 ```
 const userData = {
@@ -151,9 +149,7 @@ console.log(lastName); // Brown
 Возвращает контекст `this`
 
 
-**set(prop:String || Object, value: Any)**
-
-У этого метода две реализации:
+**set(prop:String || Object, value: Any)** - Устанавливает значение состояния модели. У этого метода две реализации:
 
  1. Устанавливает свойство `prop` в `value`
 
@@ -193,34 +189,18 @@ console.log(lastName); // Brown
 ```
 Соответственно все операции осуществляются в рамках этих объектов
 
-**setWaiting(actionName:String)**
+**setWaiting(actionName:String)** - Устанавливает состояние `actionName` как ожидающее (`true`)
 
-Устанавливает состояние `actionName` как ожидающее (`true`)
+**resetWaiting(actionName:String)** - Сбрасывает состояние `actionName` как ожидающее (`false`)
 
-**resetWaiting(actionName:String)**
+**setFailed(actionName:String)** - Устанавливает состояние `actionName` как с ошибкой (`true`) 
 
-Сбрасывает состояние `actionName` как ожидающее (`false`)
+**resetFailed(actionName:String)** - Устанавливает состояние `actionName` как с ошибкой (`false`)
 
-**setFailed(actionName:String)**
+**isWaiting(actionName:String)** - Проверяет находится ли действие `actionName` в статусе ожидания
 
-Устанавливает состояние `actionName` как с ошибкой (`true`) 
+**isFailed(actionName:String)** - Проверяет находится ли действие `actionName` в статусе ошибки
 
-**resetFailed(actionName:String)**
+**getWaiting()** - Возвращает весь объект с состояниями ожидания
 
-Устанавливает состояние `actionName` как с ошибкой (`false`)
-
-**isWaiting(actionName:String)**
-
-Проверяет находится ли действие `actionName` в статусе ожидания
-
-**isFailed(actionName:String)**
-
-Проверяет находится ли действие `actionName` в статусе ошибки
-
-**getWaiting()**
-
-Возвращает весь объект с состояниями ожидания
-
-**getFailed()**
-
-Возвращает весь объект с состояниями ошибки
+**getFailed()** - Возвращает весь объект с состояниями ошибки
