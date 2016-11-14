@@ -113,9 +113,8 @@ class MyModel extends Model {
 import UserModel from './model';
 const {getState as reduxGetState} = store;
 
-// full app state
-const globalState = reduxGetState();
-const user = new UserModel(globalState);
+// full app state passing to model
+const user = new UserModel(reduxGetState());
 //since model storeKey equals `user`, then extracts property name from globalState.user
 const userName = user.getState('name'); 
 //extracts all props from globalState.user
