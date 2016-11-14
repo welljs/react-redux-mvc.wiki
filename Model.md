@@ -110,8 +110,16 @@ class MyModel extends Model {
 **getState (prop:String)** - Возвращает полное состояние модели, или только отдельное его свойство - `prop`
 
 ```javascript
-const user = new UserModel(getState());
-const userName = user.getState('name');
+import UserModel from './model';
+const {getState as reduxGetState} = store;
+
+// full app state
+const globalState = reduxGetState();
+const user = new UserModel(globalState);
+//since model storeKey equals `user`, then extracts property name from globalState.user
+const userName = user.getState('name'); 
+//extracts all props from globalState.user
+const userState = user.getState();
 ```
 
 Также можно получить вложенное свойство
