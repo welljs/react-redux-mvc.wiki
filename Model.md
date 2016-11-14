@@ -8,7 +8,8 @@
 ```
 `__waiting` и `__failed` предназначены для хранения состояний 
 асинхронных действий. Асинхронные действия могут быть в трех состояниях: `waiting`, `failed` и формально - `success`. При переходе в каждое из состояний нужно переключить остальные, для этого есть специальные методы. 
-Пример использования асинхронных действий
+
+Пример модели с использованием асинхронных действий
 
 ```javascript
 
@@ -16,21 +17,21 @@
 
 import {Model as BasicModel} from 'react-redux-mvc';
 
-export initialState = Object.assign({}, {
-	userData: {
-		name: {
-			first: '',
-			last: ''
-		},
-		age: null,
-		department: '',
-		email: '',
-		phone: ''
-	},
-	errorMsg: null
-});
-
 export default class UserModel extends BasicModel {
+	static shape = {
+		userData: {
+			name: {
+				first: '',
+				last: ''
+			},
+			age: null,
+			department: '',
+			email: '',
+			phone: ''
+		},
+		errorMsg: null
+	};
+	
 	constructor(state){
 		super(state);
 	}
@@ -61,12 +62,12 @@ export default class UserModel extends BasicModel {
 
 //actions.js
 import {createAction} from 'easy-redux';
-import UserModel, {initialState} from './model';
+import UserModel from './model';
 
 const loadUserData = createAction('loadUserData', {
 	async: true,
 	storeKey: 'user',
-	initialState,
+	initialState: Object.assign({}, UserModel.shape),
 	action: userId => ({userId}),
 	handlers: {
 		onWait: state => new UserModel(state).onLoadWaiting(),
@@ -82,9 +83,31 @@ const loadUserData = createAction('loadUserData', {
 API
 ===
 
-**getState (prop:String)**
+**static shape:Object** - описание типов данных модели
+```javascript
+import {Model} from 'react-redux-mvc';
+import {PropTypes} from 'react';
 
-Возвращает полное состояние модели, или только отдельное его свойство - `prop`
+class MyModel extends Model {
+	static shape = {
+		name: PropTypes.string.isRequired,
+		age: PropsTypes.number
+	};
+}
+```
+
+**static defaults:Object** - значения по умолчанию
+```javascript
+import {Model} from 'react-redux-mvc';
+
+class MyModel extends Model {
+	static defaults = {
+		name: '',
+		age: 0
+	};
+}
+```
+**getState (prop:String)** - Возвращает полное состояние модели, или только отдельное его свойство - `prop`
 
 ```javascript
 const user = new UserModel(getState());
