@@ -143,7 +143,7 @@ export default class ProfileController extends BasicController {
 
 ```
 
-**componentWillUpdate (currentProps:Object, nextProps:Object)**  - вызывается сразу же перед тем, как вызовется аналогичный метод в присоединенной компоненте. Позволяет подготовить контроллер к смене данных в `store` 
+**componentWillReceiveProps(currentProps:Object, nextProps:Object)**  - вызывается перед тем, как в присоединенной компоненте вызовется аналогичный метод. Позволяет подготовить контроллер к смене данных в `store` 
 
 **getGlobalState()** - возвращает состояние глобального `store`
 
